@@ -45,21 +45,14 @@ const AboutMe = () => {
       >
         Fisayo Fagade
       </h1>
-      <h2
-        style={{
-          ...headingStyles,
-          fontSize: "31px",
-        }}
-      >
-        Human-Centered AI & Technical Operations
-      </h2>
+      
       <h3
         style={{
           ...headingStyles,
           fontSize: "21px",
         }}
          >
-        AI Safety, Responsible AI & Technical Operations 
+        AI Safety & Human-Centered AI Solutions 
         </h3>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <Button
