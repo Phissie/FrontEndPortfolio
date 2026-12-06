@@ -6,7 +6,7 @@ import { EffectComposer, DepthOfField } from "@react-three/postprocessing";
 
 function Strawberry({ z }) {
   const ref = useRef();
-  const { nodes } = useGLTF("/strawberry-optimized.glb");");
+  const { nodes } = useGLTF("/strawberry-optimized.glb");
   const { viewport, camera } = useThree();
   const { width, height } = viewport.getCurrentViewport(camera, [0, 0, z]);
 
