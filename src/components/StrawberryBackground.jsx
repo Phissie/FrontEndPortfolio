@@ -1,12 +1,13 @@
 import * as THREE from "three";
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useRef, useMemo, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF, Environment } from "@react-three/drei";
 import { EffectComposer, DepthOfField } from "@react-three/postprocessing";
 
 function Strawberry({ z }) {
   const ref = useRef();
-  const { nodes } = useGLTF("/strawberry-optimized.glb");
+  const { scene } = useGLTF("/strawberry-optimized.glb");
+  const clonedScene = useMemo(() => scene.clone(), [scene]);
   const { viewport, camera } = useThree();
   const { width, height } = viewport.getCurrentViewport(camera, [0, 0, z]);
 
@@ -31,10 +32,9 @@ function Strawberry({ z }) {
   });
 
   return (
-    <mesh
+    <primitive
       ref={ref}
-      material={nodes.defaultMaterial001.material}
-      geometry={nodes.defaultMaterial002.geometry}
+      object={clonedScene}
       position={[0, -0.12, 0]}
     />
   );
